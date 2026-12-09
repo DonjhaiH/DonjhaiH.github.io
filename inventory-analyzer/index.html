@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inventory Analyzer case study | Donjhai Holland</title>
+<meta name="description" content="Case study: a Python and Streamlit tool that turns messy weekly equipment spreadsheets into a clean asset history, rental aging and utilization tracking.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="../images/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32.png?v=2">
+<link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+<meta property="og:title" content="Inventory Analyzer case study | Donjhai Holland">
+<meta property="og:image" content="https://donjhaih.github.io/inventory-analyzer/assets/thumbnail.png">
+<style>
+  :root {
+    --ink: #0f2340;
+    --muted: #566377;
+    --line: #e9e2d5;
+    --bg: #fbf8f2;
+    --card: #ffffff;
+    --accent: #003262;        /* Berkeley Blue */
+    --accent-soft: #e6f0fb;
+    --gold: #fdb515;          /* California Gold */
+    --amber: #b9770c;
+    --amber-soft: #fff0c7;
+    --radius: 22px;
+    --display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+    --body: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: var(--body); -webkit-font-smoothing: antialiased;
+    font-size: 17px; line-height: 1.65;
+  }
+  a { color: var(--accent); }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3 { font-family: var(--display); letter-spacing: -0.02em; color: var(--accent); }
+  .hl { position: relative; white-space: nowrap; z-index: 0; }
+  .hl::after { content: ""; position: absolute; left: -4px; right: -4px; bottom: .08em; height: .38em;
+    background: var(--gold); opacity: .55; border-radius: 6px; z-index: -1; transform: rotate(-1.2deg); }
+
+  /* ---------- top bar ---------- */
+  .topbar { display: flex; justify-content: space-between; align-items: center; height: 72px; margin-bottom: 18px; }
+  .topbar a { text-decoration: none; font-weight: 600; font-size: 0.95rem; color: var(--ink); }
+  .mono { font-family: var(--display); font-weight: 800; font-size: 22px; color: var(--accent) !important; display: flex; align-items: center; gap: 8px; }
+  .mono b { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--gold); color: var(--accent); font-size: 15px; }
+  .back { padding: 8px 14px; border-radius: 999px; }
+  .back:hover { background: var(--accent-soft); }
+
+  /* ---------- hero ---------- */
+  .eyebrow {
+    display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--accent); background: var(--accent-soft);
+    border-radius: 999px; padding: 6px 14px;
+  }
+  h1 { font-size: clamp(2.3rem, 5.5vw, 3.6rem); line-height: 1.03; font-weight: 800; margin: 18px 0 16px; }
+  .lead { font-size: 1.2rem; color: var(--muted); margin: 0 0 26px; max-width: 720px; }
+
+  .meta {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 18px; padding: 20px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    margin-bottom: 26px;
+  }
+  .meta dt { font-size: 12.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); }
+  .meta dd { margin: 4px 0 0; font-size: 0.95rem; font-weight: 500; }
+
+  .buttons { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 34px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 13px 22px; border-radius: 999px; font-weight: 700; font-size: 15px;
+    text-decoration: none; border: 2px solid var(--accent); transition: transform .15s, box-shadow .15s;
+  }
+  .btn.primary { background: var(--accent); color: white; box-shadow: 4px 4px 0 var(--gold); }
+  .btn.secondary { background: white; color: var(--accent); }
+  .btn:hover { transform: translate(-2px, -2px); }
+  .btn.primary:hover { box-shadow: 6px 6px 0 var(--gold); }
+
+  /* ---------- media ---------- */
+  .media {
+    border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line);
+    background: white; box-shadow: 0 12px 36px rgba(16, 40, 38, 0.10);
+  }
+  .media video, .media img { display: block; width: 100%; height: auto; }
+  .caption { font-size: 0.88rem; color: var(--muted); margin-top: 10px; text-align: center; }
+
+  /* ---------- sections ---------- */
+  section { padding: 46px 0 6px; }
+  h2 { font-size: clamp(1.8rem, 3.6vw, 2.3rem); font-weight: 800; line-height: 1.1; margin: 0 0 16px; }
+  h3 { font-size: 1.2rem; font-weight: 700; margin: 0 0 6px; }
+  p { margin: 0 0 16px; }
+  ul.clean { padding-left: 1.15rem; margin: 0 0 16px; }
+  ul.clean li { margin-bottom: 8px; }
+
+  /* impact tiles */
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin: 8px 0 18px; }
+  .stat {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 20px 20px 18px; border-top: 5px solid var(--gold);
+  }
+  .stat .num { font-family: var(--display); font-size: 2.4rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; color: var(--accent); }
+  .stat .label { font-size: 0.93rem; color: var(--muted); margin-top: 6px; line-height: 1.45; }
+
+  /* pipeline diagram */
+  .pipeline { margin: 18px 0 8px; }
+  .pipeline svg { width: 100%; height: auto; display: block; }
+  .steps-mobile { display: none; list-style: none; padding: 0; margin: 18px 0 8px; }
+  .steps-mobile li {
+    background: var(--accent-soft); border-radius: 12px; padding: 12px 16px; margin-bottom: 8px;
+    font-size: 0.95rem;
+  }
+  .steps-mobile li strong { display: block; }
+  .steps-mobile li span { color: var(--muted); font-size: 0.88rem; }
+  .steps-mobile li.io { background: white; border: 1px solid var(--line); }
+  .steps-mobile li.out { background: var(--accent); color: white; }
+  .steps-mobile li.out span { color: #c9ddf5; }
+  @media (max-width: 640px) {
+    .pipeline { display: none; }
+    .steps-mobile { display: block; }
+  }
+
+  /* decision cards */
+  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  @media (max-width: 640px) { .cards { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius); padding: 22px 24px;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 18px 30px -22px rgba(15,35,64,.45); }
+  .card p { font-size: 0.95rem; color: var(--muted); margin: 0; }
+
+  /* matching tiers */
+  .tiers { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 18px; align-items: center; }
+  .tier {
+    background: var(--accent-soft); color: var(--accent); font-weight: 600;
+    font-size: 0.88rem; padding: 6px 12px; border-radius: 999px;
+  }
+  .tier.review { background: var(--amber-soft); color: var(--amber); }
+  .arrow { color: #b5bfcc; font-weight: 600; }
+
+  /* callout */
+  .note {
+    background: var(--amber-soft); border-left: 4px solid var(--amber);
+    border-radius: 10px; padding: 16px 18px; font-size: 0.95rem;
+  }
+  .note strong { color: var(--accent); }
+  .note { border: 1.5px solid #f6dc93; border-left: 5px solid var(--gold); }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    border: 1.5px solid var(--line); background: white; border-radius: 999px;
+    padding: 5px 12px; font-size: 14px; font-weight: 600; color: var(--accent);
+  }
+
+  footer { padding: 54px 0 60px; color: var(--muted); font-size: 0.92rem; }
+  footer .buttons { margin: 14px 0 0; }
+
+  @media (max-width: 600px) {
+    body { font-size: 16px; }
+    .lead { font-size: 1.08rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <nav class="topbar">
+    <a class="mono" href="../"><b>DH</b>Donjhai Holland</a>
+    <a class="back" href="../#work">&larr; All projects</a>
+  </nav>
+
+  <header>
+    <div class="eyebrow">Case study · PG&amp;E · 2026</div>
+    <h1>Inventory <span class="hl">Analyzer</span></h1>
+    <p class="lead">
+      A Python and Streamlit tool that turns a pile of hand-edited weekly spreadsheets into
+      one clean equipment history, showing what's out, for how long, and what's likely lost.
+    </p>
+
+    <dl class="meta">
+      <div><dt>Role</dt><dd>Sole developer and analyst</dd></div>
+      <div><dt>Context</dt><dd>PG&amp;E substation operations internship, 2026</dd></div>
+      <div><dt>Users</dt><dd>Operations team and leadership</dd></div>
+      <div><dt>Stack</dt><dd>Python · pandas · Streamlit · RapidFuzz · Altair</dd></div>
+    </dl>
+
+    <!-- Add "Try the live demo" / "View the code" buttons here once the demo app is deployed -->
+  </header>
+
+  <figure class="media" style="margin:0">
+    <video autoplay muted loop playsinline poster="assets/thumbnail.png" aria-label="Demo of the app: loading a weekly report, running the pipeline and scrolling through the results">
+      <source src="assets/demo.mp4" type="video/mp4">
+    </video>
+  </figure>
+  <p class="caption">Load a weekly report, run the pipeline, get the full picture. This demo is a rebuild running on synthetic data.</p>
+
+  <!-- ===================== PROBLEM ===================== -->
+  <section>
+    <h2>The problem</h2>
+    <p>
+      PG&amp;E's substation team shares a pool of SF6 gas sampling cylinders that go out to field
+      headquarters across the territory, come back, get tested or repaired at the chemistry lab, and go
+      out again. The whole fleet was tracked in one spreadsheet that people edited by hand and saved as
+      a new file every week.
+    </p>
+    <ul class="clean">
+      <li><strong>No history.</strong> Each file was a single snapshot, so nobody could see trends or tell how long a unit had really been out.</li>
+      <li><strong>Messy site names.</strong> The same location was typed a dozen ways: abbreviations, typos, shorthand only insiders knew.</li>
+      <li><strong>Hidden losses.</strong> Units rented a year ago and never returned still counted as part of the active fleet.</li>
+      <li><strong>Manual reporting.</strong> Every weekly update meant cleaning the sheet by hand before anyone could use it.</li>
+    </ul>
+  </section>
+
+  <!-- ===================== SOLUTION ===================== -->
+  <section>
+    <h2>What I built</h2>
+    <p>
+      A pipeline wrapped in a simple web app. Someone uploads the latest weekly report, clicks one button,
+      and gets a cleaned report, a full history and an Excel workbook ready for Power BI.
+    </p>
+
+    <div class="pipeline" role="img" aria-label="Pipeline: weekly spreadsheets, clean and match names, build asset history, age rentals and track utilization, then outputs to a dashboard and Excel workbook">
+      <svg viewBox="0 0 860 170" xmlns="http://www.w3.org/2000/svg" font-family="Instrument Sans, sans-serif">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M0,0 L10,5 L0,10 z" fill="#b5bfcc"/>
+          </marker>
+        </defs>
+        <!-- boxes -->
+        <g>
+          <rect x="2" y="30" width="150" height="104" rx="14" fill="#FFFFFF" stroke="#e9e2d5" stroke-width="1.5"/>
+          <text x="77" y="70" text-anchor="middle" font-size="14" font-weight="700" fill="#0f2340">Weekly</text>
+          <text x="77" y="89" text-anchor="middle" font-size="14" font-weight="700" fill="#0f2340">spreadsheets</text>
+          <text x="77" y="113" text-anchor="middle" font-size="12" fill="#566377">messy, hand-edited</text>
+        </g>
+        <g>
+          <rect x="180" y="30" width="150" height="104" rx="14" fill="#e6f0fb"/>
+          <text x="255" y="62" text-anchor="middle" font-size="12" font-weight="700" fill="#003262">STEP 1</text>
+          <text x="255" y="84" text-anchor="middle" font-size="14" font-weight="700" fill="#0f2340">Clean &amp; match</text>
+          <text x="255" y="102" text-anchor="middle" font-size="14" font-weight="700" fill="#0f2340">site names</text>
+          <text x="255" y="122" text-anchor="middle" font-size="12" fill="#566377">fuzzy matching</text>
+        </g>
+        <g>
+          <rect x="358" y="30" width="150" height="104" rx="14" fill="#e6f0fb"/>
+          <text x="433" y="62" text-anchor="middle" font-size="12" font-weight="700" fill="#003262">STEP 2</text>
+          <text x="433" y="84" text-anchor="middle" font-size="14" font-weight="700" fill="#0f2340">Build asset</text>
+          <text x="433" y="102" text-anchor="middle" font-size="14" font-weight="700" fill="#0f2340">history</text>
+          <text x="433" y="122" text-anchor="middle" font-size="12" fill="#566377">every unit, every week</text>
+        </g>
+        <g>
+          <rect x="536" y="30" width="150" height="104" rx="14" fill="#e6f0fb"/>
+          <text x="611" y="62" text-anchor="middle" font-size="12" font-weight="700" fill="#003262">STEP 3</text>
+          <text x="611" y="84" text-anchor="middle" font-size="14" font-weight="700" fill="#0f2340">Age rentals &amp;</text>
+          <text x="611" y="102" text-anchor="middle" font-size="14" font-weight="700" fill="#0f2340">track utilization</text>
+          <text x="611" y="122" text-anchor="middle" font-size="12" fill="#566377">flags likely-lost units</text>
+        </g>
+        <g>
+          <rect x="714" y="30" width="144" height="104" rx="14" fill="#003262"/>
+          <text x="786" y="70" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">Dashboard +</text>
+          <text x="786" y="89" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">Excel workbook</text>
+          <text x="786" y="113" text-anchor="middle" font-size="12" fill="#fdb515">feeds Power BI</text>
+        </g>
+        <!-- arrows -->
+        <line x1="154" y1="82" x2="176" y2="82" stroke="#b5bfcc" stroke-width="2" marker-end="url(#arr)"/>
+        <line x1="332" y1="82" x2="354" y2="82" stroke="#b5bfcc" stroke-width="2" marker-end="url(#arr)"/>
+        <line x1="510" y1="82" x2="532" y2="82" stroke="#b5bfcc" stroke-width="2" marker-end="url(#arr)"/>
+        <line x1="688" y1="82" x2="710" y2="82" stroke="#b5bfcc" stroke-width="2" marker-end="url(#arr)"/>
+      </svg>
+    </div>
+
+    <ol class="steps-mobile">
+      <li class="io"><strong>Weekly spreadsheets</strong><span>messy, hand-edited</span></li>
+      <li><strong>1. Clean &amp; match site names</strong><span>fuzzy matching</span></li>
+      <li><strong>2. Build asset history</strong><span>every unit, every week</span></li>
+      <li><strong>3. Age rentals &amp; track utilization</strong><span>flags likely-lost units</span></li>
+      <li class="out"><strong>Dashboard + Excel workbook</strong><span>feeds Power BI</span></li>
+    </ol>
+
+    <h3 style="margin-top:26px">How site names get matched</h3>
+    <p style="margin-bottom:8px">Each name is checked in order, and the first match wins:</p>
+    <div class="tiers">
+      <span class="tier">Known aliases</span><span class="arrow">&rarr;</span>
+      <span class="tier">Exact match</span><span class="arrow">&rarr;</span>
+      <span class="tier">Unique prefix</span><span class="arrow">&rarr;</span>
+      <span class="tier">Fuzzy, one word</span><span class="arrow">&rarr;</span>
+      <span class="tier">Fuzzy, multi-word</span><span class="arrow">&rarr;</span>
+      <span class="tier review">Flag for review</span>
+    </div>
+  </section>
+
+  <!-- ===================== DECISIONS ===================== -->
+  <section>
+    <h2>Key decisions</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Flag instead of guess</h3>
+        <p>When a name could mean more than one site, like "Oak Flat" for three different depots, the tool sends it to a person instead of picking one. A wrong match is worse than an unmatched one.</p>
+      </div>
+      <div class="card">
+        <h3>A rental is a unit <em>and</em> a date</h3>
+        <p>Tracking each rental by the unit plus its rental date catches units that came back and went out again between reports, which a simple status comparison would miss.</p>
+      </div>
+      <div class="card">
+        <h3>Lost units don't count as "in use"</h3>
+        <p>Anything out more than a year is treated as likely lost and removed from the utilization math, so the KPI reflects equipment actually in circulation.</p>
+      </div>
+      <div class="card">
+        <h3>Catch bad data at the source</h3>
+        <p>The pipeline flags rental dates that jump backward week to week, usually a copy-paste error, so they get fixed in the report instead of silently skewing results.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== IMPACT ===================== -->
+  <section>
+    <h2>Impact</h2>
+    <div class="stats">
+      <div class="stat">
+        <div class="num">69%</div>
+        <div class="label">fewer untracked cylinders (45 to 14) after reconciling the inventory with field HQs and the lab</div>
+      </div>
+      <div class="stat">
+        <div class="num">26 weeks</div>
+        <div class="label">of separate reports combined into the team's first historical dataset</div>
+      </div>
+      <div class="stat">
+        <div class="num">$31K</div>
+        <div class="label">in equipment recovered, at about $1K per cylinder</div>
+      </div>
+    </div>
+    <p>
+      The history made it possible to add a new <strong>utilization KPI</strong> and a
+      <strong>supply vs. demand view</strong> to the team's existing Power BI dashboard,
+      and I presented the findings to leadership.
+    </p>
+  </section>
+
+  <!-- ===================== DATA NOTE ===================== -->
+  <section>
+    <div class="note">
+      <strong>About this demo:</strong> PG&amp;E's data and code are confidential, so I rebuilt the tool on
+      synthetic data, using field test meters as a stand-in for the cylinders. The sites, people, IDs
+      and numbers in the demo are all invented.
+      I wrote a generator that reproduces the same problems as the real reports, like typos, renamed
+      columns and lost units, so the pipeline has real work to do. The impact numbers above come from
+      the original project.
+    </div>
+  </section>
+
+  <!-- ===================== NEXT ===================== -->
+  <section>
+    <h2>What I'd do next</h2>
+    <ul class="clean">
+      <li>Let reviewers' decisions on flagged names feed back into the alias list, so the same name never needs review twice.</li>
+      <li>Forecast demand by region to tell the team when to order or reposition equipment before a shortage.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Tools</h2>
+    <div class="tags">
+      <span class="tag">Python</span><span class="tag">pandas</span><span class="tag">Streamlit</span>
+      <span class="tag">RapidFuzz</span><span class="tag">Altair</span><span class="tag">openpyxl</span>
+      <span class="tag">Power BI</span><span class="tag">Excel</span>
+    </div>
+  </section>
+
+  <footer>
+    Built by Donjhai (DJ) Holland.
+    <div class="buttons">
+      <a class="btn primary" href="../#work">&larr; All projects</a>
+      <a class="btn secondary" href="../#contact">Get in touch</a>
+    </div>
+  </footer>
+</div>
+
+</body>
+</html>
