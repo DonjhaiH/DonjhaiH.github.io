@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Donjhai Holland | Data &amp; Business Analyst</title>
-<meta name="description" content="Donjhai (DJ) Holland, data and business analyst in the Bay Area. Business degree, UC Berkeley statistics training, and hands-on work turning operational data into reporting and decisions.">
+<title>Donjhai Holland | Data Analyst &amp; Tools Developer</title>
+<meta name="description" content="Donjhai (DJ) Holland, Bay Area data analyst who builds the tools: data cleaning pipelines, internal apps, automations and models that teams keep using.">
 <meta property="og:title" content="Donjhai Holland | Data &amp; Business Analyst">
-<meta property="og:description" content="Business-minded data and business analyst in the Bay Area.">
+<meta property="og:description" content="Data analyst who builds the tools teams keep using.">
 <meta property="og:image" content="https://donjhaih.github.io/images/donjhai-cutout.png">
 <link rel="icon" href="images/favicon.ico?v=2" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png?v=2">
@@ -185,6 +185,100 @@
     .contact-card{padding:44px 22px;box-shadow:6px 6px 0 var(--blue)}
     footer .wrap{flex-direction:column;gap:6px;text-align:center}
   }
+
+  /* ================= SIMPLER / MORE PROFESSIONAL PASS ================= */
+  /* calmer background shapes */
+  .spark{display:none}
+  .hero::before{display:none}
+
+  /* highlighter: straight and subtle instead of tilted marker */
+  .hl::after{height:.22em;bottom:.06em;opacity:.7;transform:none;border-radius:3px;left:-2px;right:-2px}
+
+  /* buttons: clean, no offset shadow */
+  .btn{border-radius:10px;padding:12px 22px;border-width:1.5px}
+  .btn.dark{box-shadow:none}
+  .btn:hover{transform:translateY(-1px)}
+  .btn.dark:hover{box-shadow:0 8px 18px -10px rgba(0,50,98,.6)}
+  .btn.line:hover{box-shadow:0 8px 18px -12px rgba(15,35,64,.4)}
+
+  /* hero: smaller type, one sticker, no dashed ring */
+  .hero .wrap{grid-template-columns:1.25fr .75fr;min-height:min(72vh,640px)}
+  .hero h1{font-size:clamp(46px,5.6vw,72px);line-height:1.02}
+  .hero h1 .sub{font-size:.38em}
+  .hero p.lede{font-size:18px}
+  .hello{border-width:1px;font-size:14px}
+  .photo{width:min(360px,100%)}
+  .photo .disc::after{display:none}
+  .sticker{border-width:1px;border-radius:10px;box-shadow:0 8px 20px -14px rgba(15,35,64,.35)}
+  .s1{left:-4%;top:auto;bottom:8%;transform:none}
+  .s2,.s3{display:none}
+
+  /* fact strip: one quiet row instead of three pastel cards */
+  .strip .wrap{gap:0;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:0;max-width:calc(var(--max) - 56px)}
+  .strip .wrap>div,.strip .wrap>div:nth-child(1),.strip .wrap>div:nth-child(2),.strip .wrap>div:nth-child(3){background:none;border:none;border-radius:0;padding:18px 24px}
+  .strip .wrap>div+div{border-left:1px solid var(--line)}
+  .strip b{font-size:18px}
+
+  /* sections + headings */
+  section{padding:84px 0}
+  h2{font-size:clamp(30px,3.6vw,44px);margin-bottom:34px}
+  .label{background:none;padding:0;color:var(--medal);font-size:12.5px;margin-bottom:12px}
+  .label::before{content:"";display:inline-block;width:18px;height:2px;background:var(--gold);vertical-align:middle;margin-right:10px;border-radius:2px}
+  #skills .label,.contact-card .label{background:none}
+
+  /* how I work */
+  .pr{border-width:1px;border-radius:16px;padding:22px 24px}
+  .pr .ic,.pr:nth-child(2) .ic,.pr:nth-child(3) .ic,.pr:nth-child(4) .ic{width:38px;height:38px;border-radius:10px;font-size:18px;background:var(--cream)}
+  .pr h3{font-size:19px}
+  .why{border-radius:16px}
+
+  /* projects: clean cards, numbers as small text */
+  #work{border-radius:0;margin:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .project{grid-template-columns:44px 1fr 220px;gap:22px;padding:24px 26px;border-width:1px;border-radius:14px;background:var(--paper)}
+  .project .n,.project:nth-of-type(3n+2) .n,.project:nth-of-type(3n) .n{width:auto;height:auto;background:none;font-size:15px;color:var(--medal);place-items:start;padding-top:4px}
+  .project h3{font-size:21px}
+  .t{border-width:1px;border-radius:6px;background:var(--cream)}
+
+  /* experience */
+  .edu{border-radius:16px}
+  .role{border-width:1px;border-radius:14px}
+  .role .when{background:none;padding:0;color:var(--medal)}
+  .role h3{font-size:21px}
+
+  /* skills */
+  #skills{border-radius:0;margin:0}
+  .skillgrid>div{border-radius:14px;border:1px solid var(--sky-2)}
+  .skillgrid li{border-width:1px;border-radius:6px}
+
+  /* contact: no heavy offset shadow */
+  .contact-card{border:1px solid #f6dc93;box-shadow:none;border-radius:20px;padding:56px 40px}
+  .contact h2{font-size:clamp(36px,4.6vw,56px)}
+
+
+  /* fact strip: visible dividers + gold accent */
+  .strip .wrap>div.fact{display:flex;gap:14px;align-items:flex-start}
+  .strip .wrap>div.fact+div.fact{border-left:1px solid var(--line)!important}
+  .fact .ico{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:17px;background:var(--gold-soft)}
+  .fact:nth-child(2) .ico{background:var(--sky)}
+  .fact:nth-child(3) .ico{background:var(--peach)}
+
+  /* about: pull quote under the heading, sticky left column */
+  .about>div:first-child{position:sticky;top:110px}
+  .about .pull{margin-top:28px;padding:18px 20px;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;font-family:var(--display);font-weight:600;font-size:19px;line-height:1.4;color:var(--blue)}
+  .about .pull small{display:block;margin-top:8px;font-family:var(--body);font-size:13px;font-weight:600;color:var(--medal);letter-spacing:.04em}
+  .about p{color:#3d4a5e}
+  .about p b{color:var(--blue);font-weight:600}
+  @media (max-width:900px){
+    .about>div:first-child{position:static}
+    .strip .wrap>div.fact+div.fact{border-left:none!important;border-top:1px solid var(--line)!important}
+    .hero .wrap{grid-template-columns:1fr;min-height:0}
+    .photo{width:min(300px,82%)}
+    .strip .wrap{grid-template-columns:1fr;margin:0 20px}
+    .strip .wrap>div+div{border-left:none;border-top:1px solid var(--line)}
+    .s1{left:50%;transform:translateX(-50%);bottom:-2%}
+    .project{grid-template-columns:1fr;gap:8px}
+    .contact-card{padding:40px 22px}
+  }
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -212,7 +306,7 @@
     <div class="hero-text">
       <div class="hello"><span class="dot"></span>Open to full-time roles in 2027</div>
       <h1><span class="sub">Hi, I'm DJ.</span>Donjhai <span class="hl">Holland</span></h1>
-      <p class="lede">A data and business analyst who turns messy operational data into clear reporting and decisions, with a business degree and UC Berkeley statistics training behind it.</p>
+      <p class="lede">A data analyst who builds the tools: sturdy data cleaning pipelines, internal apps and automations that turn messy, manual work into something a team can run in one click. Business degree, UC Berkeley statistics training.</p>
       <div class="btns">
         <a class="btn dark" href="#work">See my work</a>
         <a class="btn line" href="files/Donjhai_Holland_Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
@@ -230,9 +324,9 @@
 
 <div class="strip">
   <div class="wrap">
-    <div><b>UC Berkeley</b>M.A. Statistics &amp; Data Science, Dec 2026</div>
-    <div><b>PG&amp;E</b>Data work for substation operations</div>
-    <div><b>Bay Area, CA</b>Open to full-time roles</div>
+    <div class="fact"><span class="ico">🎓</span><div><b>UC Berkeley</b>M.A. Statistics &amp; Data Science, Dec 2026</div></div>
+    <div class="fact"><span class="ico">⚡</span><div><b>PG&amp;E</b>Building data tools for operations teams</div></div>
+    <div class="fact"><span class="ico">📍</span><div><b>Bay Area, CA</b>Open to full-time roles</div></div>
   </div>
 </div>
 
@@ -241,12 +335,13 @@
     <div class="wrap about">
       <div>
         <div class="label">About</div>
-        <h2>Business sense,<br><span class="hl">statistical</span> rigor.</h2>
+        <h2>Analyst by training,<br><span class="hl">builder</span> by habit.</h2>
+        <div class="pull">"If a task comes back every week, it should be a tool."<small>My rule of thumb</small></div>
       </div>
       <div>
-        <p>I started in business, earning a B.S. in Business Administration from San Francisco State, then built the math and statistics to go with it: an Associate in Mathematics from Laney College and an M.A. in Statistics and Data Science at UC Berkeley, finishing December 2026.</p>
-        <p>At PG&amp;E I work on substation operations data. I reconciled our SF6 gas sampling cylinder inventory across field HQs and the chemistry lab, rebuilt the dataset behind a new utilization KPI, sized $4.2M in maintenance spend, and quantified a repair-kit gap for budget planning. Before that I coached 140 students a term at Laney College, using progress data to target support, analyzed asset data at Berkeley Lab's NERSC, and did biostatistics research at NYU.</p>
-        <p>The part I care about most is the stretch between raw data and a decision: getting the data right, making the analysis easy to follow, and building tools people keep using after I hand them off.</p>
+        <p>I'm the analyst who would rather <b>build the tool once than redo the spreadsheet every week.</b> If a report takes someone an hour, I want to know why, and then I want to automate it.</p>
+        <p>At PG&amp;E that turned into a tools role. I built a Streamlit app that cleans weekly inventory reports and tracks utilization, and a Power Automate and Copilot workflow that writes the team's weekly recap from 400 Planner tasks. Under all of it is the part I like most: <b>data cleaning pipelines sturdy enough that the next run just works.</b></p>
+        <p>I came to data through business, with a B.S. in Business Administration from San Francisco State, then built the math: an Associate in Mathematics at Laney College and an M.A. in Statistics and Data Science at UC Berkeley, finishing December 2026. Coaching 140 students a term at Laney taught me the last rule I build by: if someone can't use what I made after I hand it off, I'm not done.</p>
       </div>
     </div>
   </section>
@@ -260,11 +355,11 @@
         <div class="pr"><div class="ic">⚙️</div><h3>Automate the repeat work</h3><p>When a task comes back every week, my first question is how to automate it. At PG&amp;E that turned an hour-long reporting workflow into one that runs in under a minute.</p></div>
         <div class="pr"><div class="ic">📈</div><h3>Build it to scale</h3><p>Working with big data in grad school taught me to think about scale from the start. When I clean or process data, I build an end-to-end pipeline so the next run is reproducible, not a redo.</p></div>
         <div class="pr"><div class="ic">🤝</div><h3>Make it usable for the next person</h3><p>Good analysis should outlast the person who wrote it. I built a Streamlit app so the analyst taking over my code can use it without having to read it.</p></div>
-        <div class="pr"><div class="ic">💡</div><h3>Learn the business first</h3><p>My statistics degree gave me the technical tools. My business degree and time in utility operations taught me where to point them. I'm always learning how the business runs and what's changing in the industry.</p></div>
+        <div class="pr"><div class="ic">💡</div><h3>Learn the business first</h3><p>My statistics degree gave me the technical tools. My business degree and time in operations taught me where to point them. Before I build anything, I learn how the team actually works and what decision the tool needs to support.</p></div>
       </div>
       <div class="why">
-        <h3>Why <span>utilities?</span></h3>
-        <p>Utilities were here before tech, and they're what make tech possible. I've always been drawn to engineering, and utility analytics is the closest I can get to that work as an analyst: helping the infrastructure that keeps everything else running work better.</p>
+        <h3>Any industry, <span>same job.</span></h3>
+        <p>Utilities, a national lab, public health research, a community college. The data changes, but the work doesn't: get it clean, make it reliable, and build something the people on the other end will actually use.</p>
       </div>
     </div>
   </section>
@@ -277,32 +372,8 @@
       <article class="project">
         <div class="n">01</div>
         <div>
-          <h3>Maintenance spend analysis</h3>
-          <p>Pulled 40,000+ maintenance work orders from SAP and classified the free-text records in Python to quantify $4.2M in oil-related maintenance spend for leadership.</p>
-        </div>
-        <div class="side">
-          <div class="ctx">PG&amp;E · 2026</div>
-          <div class="tags"><span class="t">SAP</span><span class="t">Python</span><span class="t">Regex</span><span class="t">pandas</span></div>
-        </div>
-      </article>
-
-      <article class="project">
-        <div class="n">02</div>
-        <div>
-          <h3>Repair-kit coverage gap analysis</h3>
-          <p>Quantified a 503-unit (26%) repair-kit coverage gap across a 1,936-unit fleet to inform budget planning, and presented the findings to leadership.</p>
-        </div>
-        <div class="side">
-          <div class="ctx">PG&amp;E · 2026</div>
-          <div class="tags"><span class="t">SAP</span><span class="t">Gap analysis</span><span class="t">Budget planning</span><span class="t">Leadership reporting</span></div>
-        </div>
-      </article>
-
-      <article class="project">
-        <div class="n">03</div>
-        <div>
           <h3>Gas cylinder inventory reconciliation &amp; KPI</h3>
-          <p>Built a Python and Streamlit tool that merges 26 weekly inventory reports into a clean historical dataset, matches messy site names with fuzzy matching and flags likely-lost units, enabling a new Power BI utilization KPI and supply vs. demand view. Reconciled 295 SF6 gas sampling cylinders ($1K each) with field HQs and the chemistry lab, cutting untracked units by 69%, from 45 to 14 (up to $31K recovered).</p>
+          <p>Cut untracked gas cylinders by 69% (45 to 14), recovering up to $31K. Built a Python and Streamlit tool that merges 26 weekly inventory reports into a clean history, matches messy site names with fuzzy matching and flags likely-lost units, then used it to reconcile 295 SF6 gas sampling cylinders ($1K each) with field HQs and the chemistry lab. The history also made a new Power BI utilization KPI and supply vs. demand view possible.</p>
         </div>
         <div class="side">
           <div class="ctx">PG&amp;E · 2026</div>
@@ -312,10 +383,46 @@
       </article>
 
       <article class="project">
+        <div class="n">02</div>
+        <div>
+          <h3>Weekly reporting automation &amp; Copilot agent</h3>
+          <p>Automated the team's weekly review of 400 Planner tasks. A Power Automate flow saves each team member's tasks to SharePoint every week and flags every change in status, priority, notes and checklists since the last snapshot. A custom Copilot agent then turns those changes into a leadership-ready recap, so no one has to compare 400 tasks by hand.</p>
+        </div>
+        <div class="side">
+          <div class="ctx">PG&amp;E · 2026</div>
+          <div class="tags"><span class="t">Power Automate</span><span class="t">SharePoint</span><span class="t">Planner</span><span class="t">Copilot</span></div>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="n">03</div>
+        <div>
+          <h3>Maintenance spend analysis</h3>
+          <p>Surfaced about $4.2M in oil-related maintenance spend and showed leadership which cost categories drove it, to inform maintenance planning. Turned 40,000+ free-text work orders from SAP into structured data, using Python and regex rules to classify each record into one of six cost categories.</p>
+        </div>
+        <div class="side">
+          <div class="ctx">PG&amp;E · 2026</div>
+          <div class="tags"><span class="t">Python</span><span class="t">Regex</span><span class="t">pandas</span><span class="t">SAP</span><span class="t">Cost analysis</span></div>
+        </div>
+      </article>
+
+      <article class="project">
         <div class="n">04</div>
         <div>
+          <h3>Repair-kit coverage gap analysis</h3>
+          <p>Found that 503 of 1,936 units (26%) lacked repair-kit coverage, and presented the gap to leadership to inform budget planning.</p>
+        </div>
+        <div class="side">
+          <div class="ctx">PG&amp;E · 2026</div>
+          <div class="tags"><span class="t">SAP</span><span class="t">Gap analysis</span><span class="t">Budget planning</span><span class="t">Leadership reporting</span></div>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="n">05</div>
+        <div>
           <h3>Salon booking database</h3>
-          <p>Designed a 10-table MySQL database for a salon booking app, covering clients, stylists, availability, appointments, payments, discount codes, reviews and product inventory. Wrote the SQL behind each step of the app, from checking a stylist's open time slots to a five-table join that confirms appointments and a payment query that applies discount codes and tips.</p>
+          <p>Built the complete database behind a salon booking app: 10 MySQL tables covering clients, stylists, availability, appointments, payments, discount codes, reviews and product inventory. Wrote the SQL for each step of the app, from checking a stylist's open time slots to a five-table join that confirms appointments and a payment query that applies discount codes and tips.</p>
         </div>
         <div class="side">
           <div class="ctx">Laney College · CIS 98 · 2024</div>
@@ -324,10 +431,10 @@
       </article>
 
       <article class="project">
-        <div class="n">05</div>
+        <div class="n">06</div>
         <div>
           <h3>Product pricing in the Sephora marketplace</h3>
-          <p>Built and compared six regression models on 5,000+ products to find what drives price. Active ingredients carried the largest premiums (retinol +42%), and Sephora exclusives were priced 18% lower.</p>
+          <p>Found that active ingredients carry the largest price premiums (retinol +42%) and that Sephora exclusives are priced 18% lower. Built and compared six regression models on 5,000+ products to identify what drives price.</p>
         </div>
         <div class="side">
           <div class="ctx">UC Berkeley · Spring 2026</div>
@@ -337,10 +444,10 @@
       </article>
 
       <article class="project">
-        <div class="n">06</div>
+        <div class="n">07</div>
         <div>
           <h3>Predicting brain activity from language</h3>
-          <p>Built encoding models that predict fMRI activity from podcast transcripts, aligning about 25 GB of text and fMRI data per subject on HPC clusters. Led the SHAP and LIME analysis showing dialogue words like "said" drove predicted activity.</p>
+          <p>Showed that dialogue words like "said" drove predicted brain activity, leading the SHAP and LIME analysis for encoding models that predict fMRI activity from podcast transcripts. Aligned about 25 GB of text and fMRI data per subject on HPC clusters.</p>
         </div>
         <div class="side">
           <div class="ctx">UC Berkeley · Spring 2026</div>
@@ -350,10 +457,10 @@
       </article>
 
       <article class="project">
-        <div class="n">07</div>
+        <div class="n">08</div>
         <div>
           <h3>Pediatric TBI risk modeling</h3>
-          <p>Compared three classifiers to predict rare outcomes (under 2% of cases) across 43,000+ records, and identified a 14-percentage-point racial gap in CT imaging that persisted after controlling for clinical severity.</p>
+          <p>Identified a 14-percentage-point racial gap in CT imaging that persisted after controlling for clinical severity. Compared three classifiers to predict rare outcomes (under 2% of cases) across 43,000+ records.</p>
         </div>
         <div class="side">
           <div class="ctx">UC Berkeley · Spring 2026</div>
@@ -363,10 +470,10 @@
       </article>
 
       <article class="project">
-        <div class="n">08</div>
+        <div class="n">09</div>
         <div>
           <h3>Satellite cloud detection in the Arctic</h3>
-          <p>Classified satellite pixels as cloud or ice with gradient boosting and autoencoder features (ROC-AUC 0.94–0.996 on unseen images). Led the exploratory analysis and engineered the NDAI × SD feature, the strongest single predictor.</p>
+          <p>Classified satellite pixels as cloud or ice with ROC-AUC of 0.94–0.996 on unseen images, using gradient boosting and autoencoder features. Led the exploratory analysis and engineered the NDAI × SD feature, the strongest single predictor.</p>
         </div>
         <div class="side">
           <div class="ctx">UC Berkeley · Spring 2026</div>
@@ -376,10 +483,10 @@
       </article>
 
       <article class="project">
-        <div class="n">09</div>
+        <div class="n">10</div>
         <div>
           <h3>Poverty and diabetes across U.S. states</h3>
-          <p>Regression analysis of CDC Chronic Disease Indicators: each 1-point rise in state poverty prevalence was associated with a 0.33-point rise in diabetes prevalence (p &lt; 0.001), with choropleth maps of both.</p>
+          <p>Found that each 1-point rise in state poverty prevalence was associated with a 0.33-point rise in diabetes prevalence (p &lt; 0.001). Ran the regression on CDC Chronic Disease Indicators and mapped both measures with choropleth maps.</p>
         </div>
         <div class="side">
           <div class="ctx">Independent project</div>
