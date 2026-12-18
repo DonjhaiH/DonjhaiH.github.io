@@ -279,6 +279,17 @@
     .project{grid-template-columns:1fr;gap:8px}
     .contact-card{padding:40px 22px}
   }
+  /* concise pass */
+  .rules{list-style:none;margin-top:6px;display:grid;gap:10px}
+  .rules li{padding-left:16px;border-left:3px solid var(--gold);color:#3d4a5e;font-size:16.5px}
+  .rules b{color:var(--blue)}
+  .more-h{font-size:19px;font-weight:700;color:var(--blue);margin:34px 0 12px}
+  .more{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:10px 26px}
+  .more li{padding:12px 0;border-top:1px solid var(--line);font-size:15px}
+  .more b{display:block;color:var(--blue);font-weight:600}
+  .more span{color:var(--muted)}
+  .more a{color:var(--blue);font-weight:700;text-decoration:none;border-bottom:2px solid var(--gold)}
+  @media (max-width:900px){.more{grid-template-columns:1fr}}
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -290,7 +301,6 @@
       <a class="mono" href="#top"><b>DH</b>Donjhai Holland</a>
       <ul>
         <li><a href="#about">About</a></li>
-        <li><a href="#how">How I work</a></li>
         <li><a href="#work">Work</a></li>
         <li><a href="#experience">Experience</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -339,27 +349,13 @@
         <div class="pull">"If a task comes back every week, it should be a tool."<small>My rule of thumb</small></div>
       </div>
       <div>
-        <p>I'm the analyst who would rather <b>build the tool once than redo the spreadsheet every week.</b> If a report takes someone an hour, I want to know why, and then I want to automate it.</p>
-        <p>At PG&amp;E that turned into a tools role. I built a Streamlit app that cleans weekly inventory reports and tracks utilization, and a Power Automate and Copilot workflow that writes the team's weekly recap from 400 Planner tasks. Under all of it is the part I like most: <b>data cleaning pipelines sturdy enough that the next run just works.</b></p>
-        <p>I came to data through business, with a B.S. in Business Administration from San Francisco State, then built the math: an Associate in Mathematics at Laney College and an M.A. in Statistics and Data Science at UC Berkeley, finishing December 2026. Coaching 140 students a term at Laney taught me the last rule I build by: if someone can't use what I made after I hand it off, I'm not done.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="how">
-    <div class="wrap">
-      <div class="label">How I work</div>
-      <h2>Always asking how to be a <span class="hl">better analyst.</span></h2>
-      <p class="lead-q">That question shapes how I approach every task. Here's what it looks like in practice.</p>
-      <div class="principles">
-        <div class="pr"><div class="ic">⚙️</div><h3>Automate the repeat work</h3><p>When a task comes back every week, my first question is how to automate it. At PG&amp;E that turned an hour-long reporting workflow into one that runs in under a minute.</p></div>
-        <div class="pr"><div class="ic">📈</div><h3>Build it to scale</h3><p>Working with big data in grad school taught me to think about scale from the start. When I clean or process data, I build an end-to-end pipeline so the next run is reproducible, not a redo.</p></div>
-        <div class="pr"><div class="ic">🤝</div><h3>Make it usable for the next person</h3><p>Good analysis should outlast the person who wrote it. I built a Streamlit app so the analyst taking over my code can use it without having to read it.</p></div>
-        <div class="pr"><div class="ic">💡</div><h3>Learn the business first</h3><p>My statistics degree gave me the technical tools. My business degree and time in operations taught me where to point them. Before I build anything, I learn how the team actually works and what decision the tool needs to support.</p></div>
-      </div>
-      <div class="why">
-        <h3>Any industry, <span>same job.</span></h3>
-        <p>Utilities, a national lab, public health research, a community college. The data changes, but the work doesn't: get it clean, make it reliable, and build something the people on the other end will actually use.</p>
+        <p>I'm the analyst who would rather <b>build the tool once than redo the spreadsheet every week.</b> I came to data through business (B.S., San Francisco State), then built the math with an M.A. in Statistics and Data Science at UC Berkeley. At PG&amp;E that turned into a tools role: pipelines, apps and automations the team runs every week.</p>
+        <ul class="rules">
+          <li><b>Automate the repeat work.</b> An hour-long weekly report now runs in under a minute.</li>
+          <li><b>Build it to scale.</b> End-to-end pipelines, so the next run is reproducible, not a redo.</li>
+          <li><b>Make it usable for the next person.</b> If someone can't use it after handoff, I'm not done.</li>
+          <li><b>Learn the business first.</b> I find out what decision the tool needs to support before I build it.</li>
+        </ul>
       </div>
     </div>
   </section>
@@ -373,7 +369,7 @@
         <div class="n">01</div>
         <div>
           <h3>Gas cylinder inventory reconciliation &amp; KPI</h3>
-          <p>Cut untracked gas cylinders by 69% (45 to 14), recovering up to $31K. Built a Python and Streamlit tool that merges 26 weekly inventory reports into a clean history, matches messy site names with fuzzy matching and flags likely-lost units, then used it to reconcile 295 SF6 gas sampling cylinders ($1K each) with field HQs and the chemistry lab. The history also made a new Power BI utilization KPI and supply vs. demand view possible.</p>
+          <p>Cut untracked gas cylinders 69% (45 to 14), recovering up to $31K. Built a Python and Streamlit tool that turns weekly inventory reports into a clean history and flags likely-lost units, then reconciled 295 cylinders with field HQs and the lab.</p>
         </div>
         <div class="side">
           <div class="ctx">PG&amp;E · 2026</div>
@@ -386,11 +382,11 @@
         <div class="n">02</div>
         <div>
           <h3>Pediatric TBI risk modeling</h3>
-          <p>Caught 98.7% of serious brain injuries by tuning a random forest for sensitivity on 43,000+ pediatric ER visits, and compared it against logistic regression and the published PECARN clinical rule for an outcome seen in under 2% of cases. Also found a 14-point racial gap in CT use (42.6% vs. 28.2%) between groups with similar clinical severity.</p>
+          <p>Caught 98.7% of serious brain injuries by tuning a random forest for sensitivity on 43,000+ pediatric ER visits, an outcome seen in under 2% of cases. Also found a 14-point racial gap in CT use between groups with similar clinical severity.</p>
         </div>
         <div class="side">
           <div class="ctx">UC Berkeley · Spring 2026</div>
-          <div class="tags"><span class="t">Random forest</span><span class="t">scikit-learn</span><span class="t">Python</span><span class="t">Health data</span></div>
+          <div class="tags"><span class="t">Random forest</span><span class="t">scikit-learn</span><span class="t">Python</span></div>
           <a href="https://github.com/DonjhaiH/pediatric-tbi-risk-modeling" target="_blank" rel="noopener">View code →</a>
         </div>
       </article>
@@ -398,102 +394,37 @@
       <article class="project">
         <div class="n">03</div>
         <div>
-          <h3>Weekly reporting automation &amp; Copilot agent</h3>
-          <p>Automated the team's weekly review of 400 Planner tasks. A Power Automate flow saves each team member's tasks to SharePoint every week and flags every change in status, priority, notes and checklists since the last snapshot. A custom Copilot agent then turns those changes into a leadership-ready recap, so no one has to compare 400 tasks by hand.</p>
+          <h3>Maintenance spend analysis</h3>
+          <p>Traced about $4.2M in previously hidden oil-related maintenance spend to six cost categories with a Python pipeline that classifies 40,000+ free-text SAP work orders using regex rules.</p>
         </div>
         <div class="side">
           <div class="ctx">PG&amp;E · 2026</div>
-          <div class="tags"><span class="t">Power Automate</span><span class="t">SharePoint</span><span class="t">Planner</span><span class="t">Copilot</span></div>
+          <div class="tags"><span class="t">Python</span><span class="t">Regex</span><span class="t">pandas</span><span class="t">SAP</span></div>
         </div>
       </article>
 
       <article class="project">
         <div class="n">04</div>
         <div>
-          <h3>Maintenance spend analysis</h3>
-          <p>Traced about $4.2M in previously hidden oil-related maintenance spend to six cost categories. Built a Python pipeline that turned 40,000+ free-text SAP work orders into structured data, using regex rules to classify each record automatically.</p>
-        </div>
-        <div class="side">
-          <div class="ctx">PG&amp;E · 2026</div>
-          <div class="tags"><span class="t">Python</span><span class="t">Regex</span><span class="t">pandas</span><span class="t">SAP</span><span class="t">Cost analysis</span></div>
-        </div>
-      </article>
-
-      <article class="project">
-        <div class="n">05</div>
-        <div>
           <h3>Satellite cloud detection in the Arctic</h3>
-          <p>Engineered the top univariate feature (NDAI × SD, AUC 0.944) by leading EDA on NASA MISR satellite images for cloud signals. Part of a four-person team classifying Arctic pixels as cloud or ice; the team's final gradient boosting model reached 0.94–0.996 ROC-AUC on unseen images.</p>
+          <p>Engineered the top univariate feature (NDAI × SD, AUC 0.944) for a four-person team classifying Arctic satellite pixels as cloud or ice. The team's gradient boosting model reached 0.94–0.996 ROC-AUC on unseen images.</p>
         </div>
         <div class="side">
           <div class="ctx">UC Berkeley · Spring 2026</div>
-          <div class="tags"><span class="t">EDA</span><span class="t">Feature engineering</span><span class="t">Python</span></div>
+          <div class="tags"><span class="t">Feature engineering</span><span class="t">EDA</span><span class="t">Python</span></div>
           <a href="https://github.com/DonjhaiH/satellite-cloud-detection" target="_blank" rel="noopener">View code →</a>
         </div>
       </article>
 
-      <article class="project">
-        <div class="n">06</div>
-        <div>
-          <h3>Predicting brain activity from language</h3>
-          <p>Showed that dialogue words like "said" drove predicted brain activity, leading the SHAP and LIME analysis for encoding models that predict fMRI activity from podcast transcripts. Aligned about 25 GB of text and fMRI data per subject on HPC clusters.</p>
-        </div>
-        <div class="side">
-          <div class="ctx">UC Berkeley · Spring 2026</div>
-          <div class="tags"><span class="t">NLP</span><span class="t">BERT</span><span class="t">SHAP / LIME</span><span class="t">HPC</span></div>
-          <a href="https://github.com/DonjhaiH/fmri-language-encoding-models" target="_blank" rel="noopener">View code →</a>
-        </div>
-      </article>
-
-      <article class="project">
-        <div class="n">07</div>
-        <div>
-          <h3>Product pricing in the Sephora marketplace</h3>
-          <p>Found that active ingredients carry the largest price premiums (retinol +42%) and that Sephora exclusives are priced 18% lower. Built and compared six regression models on 5,000+ products to identify what drives price.</p>
-        </div>
-        <div class="side">
-          <div class="ctx">UC Berkeley · Spring 2026</div>
-          <div class="tags"><span class="t">Regression</span><span class="t">Python</span><span class="t">statsmodels</span></div>
-          <a href="https://github.com/DonjhaiH/230A_final_project" target="_blank" rel="noopener">View code →</a>
-        </div>
-      </article>
-
-      <article class="project">
-        <div class="n">08</div>
-        <div>
-          <h3>Repair-kit coverage gap analysis</h3>
-          <p>Found that 503 of 1,936 units (26%) lacked repair-kit coverage, and presented the gap to leadership to inform budget planning.</p>
-        </div>
-        <div class="side">
-          <div class="ctx">PG&amp;E · 2026</div>
-          <div class="tags"><span class="t">SAP</span><span class="t">Gap analysis</span><span class="t">Budget planning</span><span class="t">Leadership reporting</span></div>
-        </div>
-      </article>
-
-      <article class="project">
-        <div class="n">09</div>
-        <div>
-          <h3>Poverty and diabetes across U.S. states</h3>
-          <p>Found that each 1-point rise in state poverty prevalence was associated with a 0.33-point rise in diabetes prevalence (p &lt; 0.001). Ran the regression on CDC Chronic Disease Indicators and mapped both measures with choropleth maps.</p>
-        </div>
-        <div class="side">
-          <div class="ctx">Independent project</div>
-          <div class="tags"><span class="t">Regression</span><span class="t">Python</span><span class="t">Plotly</span></div>
-          <a href="https://github.com/DonjhaiH/CDC-chronic" target="_blank" rel="noopener">View code →</a>
-        </div>
-      </article>
-
-      <article class="project">
-        <div class="n">10</div>
-        <div>
-          <h3>Salon booking database</h3>
-          <p>Built the complete database behind a salon booking app: 10 MySQL tables covering clients, stylists, availability, appointments, payments, discount codes, reviews and product inventory. Wrote the SQL for each step of the app, from checking a stylist's open time slots to a five-table join that confirms appointments and a payment query that applies discount codes and tips.</p>
-        </div>
-        <div class="side">
-          <div class="ctx">Laney College · CIS 98 · 2024</div>
-          <div class="tags"><span class="t">MySQL</span><span class="t">Database design</span><span class="t">ER diagram</span></div>
-        </div>
-      </article>
+      <h3 class="more-h">More projects</h3>
+      <ul class="more">
+        <li><b>Weekly reporting automation &amp; Copilot agent</b><span>Writes the leadership recap from 400 Planner tasks each week · PG&amp;E</span></li>
+        <li><b>Predicting brain activity from language</b><span>SHAP and LIME showed dialogue words like "said" drive predicted fMRI activity · <a href="https://github.com/DonjhaiH/fmri-language-encoding-models" target="_blank" rel="noopener">Code</a></span></li>
+        <li><b>Product pricing in the Sephora marketplace</b><span>Retinol carries a 42% price premium; exclusives priced 18% lower · <a href="https://github.com/DonjhaiH/230A_final_project" target="_blank" rel="noopener">Code</a></span></li>
+        <li><b>Repair-kit coverage gap analysis</b><span>503 of 1,936 units (26%) lacked coverage; presented to leadership · PG&amp;E</span></li>
+        <li><b>Poverty and diabetes across U.S. states</b><span>Each 1-point rise in poverty tracked a 0.33-point rise in diabetes (p &lt; 0.001) · <a href="https://github.com/DonjhaiH/CDC-chronic" target="_blank" rel="noopener">Code</a></span></li>
+        <li><b>Salon booking database</b><span>10-table MySQL database with joins across up to five tables · Laney College</span></li>
+      </ul>
 
       <p class="note">PG&amp;E projects are summarized at a high level to respect confidentiality; no work data or code is shared. The inventory case study's demo is a rebuild on synthetic data. More on <a href="https://github.com/DonjhaiH" target="_blank" rel="noopener">GitHub</a>.</p>
     </div>
@@ -524,10 +455,8 @@
             <div class="org">Pacific Gas &amp; Electric (PG&amp;E) · Oakland, CA</div>
             <ul>
               <li>Recovered up to $31K in SF6 cylinders, cutting untracked units 69%, by building a Streamlit app to flag overdue rentals.</li>
-              <li>Cut weekly reporting time 98% (~1 hr → &lt;1 min) by building a regex pipeline that feeds Power BI KPIs.</li>
               <li>Traced $4.2M in hidden oil-related spend by building a Python pipeline that autoclassified 40,000+ free-text work orders.</li>
-              <li>Exposed a 26% repair-kit gap (503 of 1,936 units) by analyzing fleet coverage to guide budget planning.</li>
-              <li>Saved the team ~3 hrs/week of manual review by building an AI agent that summarizes 400+ Planner task changes.</li>
+              <li>Cut weekly reporting time 98% (~1 hr → &lt;1 min) by building a regex pipeline that feeds Power BI KPIs.</li>
             </ul>
           </div>
           <div class="role">
@@ -536,8 +465,6 @@
             <div class="org">Laney College · Oakland, CA</div>
             <ul>
               <li>Raised Pre-Calculus scores 19% by designing a 6-week Summer Bridge course adjusted with assessment data.</li>
-              <li>Targeted support to the highest-need students and courses by analyzing progress and engagement data.</li>
-              <li>Helped 140 students build term academic plans by connecting them to tutoring and campus resources.</li>
             </ul>
           </div>
           <div class="role">
@@ -547,7 +474,6 @@
             <ul>
               <li>Doubled Alzheimer’s detection performance (MCC 0.23 → 0.48) by narrowing 637 variables to ~54 with RGCCA + sparse SVM.</li>
               <li>Built an analysis-ready dataset of 550 ADNI subjects by integrating MRI, PET, and genetic (SNP) data.</li>
-              <li>Presented findings to research audiences at the NYU PQAR Symposium and ADAR Summit.</li>
             </ul>
           </div>
           <div class="role">
@@ -556,13 +482,12 @@
             <div class="org">Lawrence Berkeley National Laboratory (NERSC) · Berkeley, CA</div>
             <ul>
               <li>Gave staff remote views of 5,000+ data center assets by scanning racks front and back into a 3D Matterport model.</li>
-              <li>Prepped the model for NetBox integration by mapping each scanned rack to its asset records (role, specs, IP).</li>
-              <li>Proposed 4 features to speed repairs and audits, including OCR asset tagging and guided on-floor navigation.</li>
               <li>Presented recommendations to operations leadership and at national conferences (SC23, PEARC23).</li>
             </ul>
           </div>
         </div>
       </div>
+      <p class="note">Full details in my <a href="files/Donjhai_Holland_Resume.pdf" target="_blank" rel="noopener">résumé ↗</a></p>
     </div>
   </section>
 
